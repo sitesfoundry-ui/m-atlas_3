@@ -209,6 +209,12 @@ export function createAtlasViewer(
 
   async function startRigLoad(rig, seq, targetIdx, { isBoot = false, isRetry = false } = {}) {
     stageEl.classList.remove("failed", "gated");
+    if (!rig.loaded) {
+      stageEl.classList.add("loading");
+      if (isBoot) {
+        root.classList.add("model-loading");
+      }
+    }
     setLoader(true, null);
 
     const onProg = (pct) => {
@@ -222,12 +228,14 @@ export function createAtlasViewer(
     if (seq !== selectSeq || destroyed || contextLost) return;
 
     setLoader(false);
-    stageEl.classList.remove("switching");
+    stageEl.classList.remove("loading", "switching");
 
     if (result.failed) {
       syncPanelText();
+      root.classList.add("model-loading");
       stageEl.classList.add("failed");
     } else {
+      root.classList.remove("model-loading");
       rig.spin.quaternion.copy(rig.home);
       rig.pivot.visible = true;
       const dur = reducedMotion() ? 1 : DUR;
@@ -264,7 +272,8 @@ export function createAtlasViewer(
 
     if (!sceneCtx || !rigLoader || contextLost) {
       setLoader(false);
-      stageEl.classList.remove("switching", "gated");
+      stageEl.classList.remove("loading", "switching", "gated");
+      root.classList.add("model-loading");
       syncPanelText();
       stageEl.classList.add("failed");
       return;
@@ -283,7 +292,8 @@ export function createAtlasViewer(
       }
       anim = null;
       setLoader(false);
-      stageEl.classList.remove("switching", "failed");
+      stageEl.classList.remove("loading", "switching", "failed");
+      root.classList.add("model-loading");
       syncPanelText();
       stageEl.classList.add("gated");
       return;
@@ -333,11 +343,13 @@ export function createAtlasViewer(
   const bootRig = rigs[activeIndex];
   if (!sceneCtx || !rigLoader || !bootRig) {
     setLoader(false);
-    stageEl.classList.remove("gated");
+    stageEl.classList.remove("loading", "gated");
+    root.classList.add("model-loading");
     stageEl.classList.add("failed");
   } else if (shouldGateRig(bootRig)) {
     setLoader(false);
-    stageEl.classList.remove("failed");
+    stageEl.classList.remove("loading", "failed");
+    root.classList.add("model-loading");
     stageEl.classList.add("gated");
   } else {
     startRigLoad(bootRig, selectSeq, activeIndex, { isBoot: true });
@@ -435,7 +447,8 @@ export function createAtlasViewer(
       rafId = 0;
     }
     setLoader(false);
-    stageEl.classList.remove("switching", "gated");
+    stageEl.classList.remove("loading", "switching", "gated");
+    root.classList.add("model-loading");
     syncPanelText();
     stageEl.classList.add("failed");
   };

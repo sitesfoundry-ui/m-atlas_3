@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { useLight } from "../../app/useLight.js";
 import { brand, hasUrl } from "../../content/brand.js";
@@ -6,7 +7,7 @@ import { useLocale } from "../../i18n/useLocale.js";
 import { LanguageToggle } from "./LanguageToggle.jsx";
 
 export function MenuSheet({ open, origin, volume = null, onClose }) {
-  const { strings } = useLocale();
+  const { strings, t } = useLocale();
   const { light, toggleLight } = useLight();
   const { pathname } = useLocation();
   const closeBtnRef = useRef(null);
@@ -99,7 +100,7 @@ export function MenuSheet({ open, origin, volume = null, onClose }) {
 
   const skinClass = volume ? "hero" : "site";
 
-  return (
+  return createPortal(
     <div
       ref={sheetRef}
       className={`menu-sheet ${skinClass}`}
@@ -155,9 +156,15 @@ export function MenuSheet({ open, origin, volume = null, onClose }) {
           </div>
 
           <div style={{ display: "flex", gap: "18px", flexWrap: "wrap", alignItems: "center" }}>
-            <a href={`mailto:${brand.email}`} style={{ textDecoration: "none" }}>
-              {brand.email}
+            <span>{t(brand.address)}</span>
+            <a href={brand.phoneHref} style={{ textDecoration: "none", whiteSpace: "nowrap" }}>
+              {brand.phone}
             </a>
+            {brand.email && (
+              <a href={`mailto:${brand.email}`} style={{ textDecoration: "none" }}>
+                {brand.email}
+              </a>
+            )}
             {(hasUrl(brand.social.facebook) || hasUrl(brand.social.instagram)) && (
               <span>
                 {hasUrl(brand.social.facebook) && (
@@ -172,6 +179,7 @@ export function MenuSheet({ open, origin, volume = null, onClose }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

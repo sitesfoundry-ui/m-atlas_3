@@ -60,7 +60,10 @@ test("API health, 404, malformed JSON, payload limit, security headers, and stat
     assert.deepEqual(await h503.json(), { ok: false, code: "unavailable" });
     assert.equal(h503.headers.get("x-content-type-options"), "nosniff");
     assert.equal(h503.headers.get("x-powered-by"), null);
-    assert.equal(h503.headers.get("x-frame-options"), null);
+    assert.equal(h503.headers.get("x-frame-options"), "SAMEORIGIN");
+    const cspReportOnly = h503.headers.get("content-security-policy-report-only") || "";
+    assert.match(cspReportOnly, /default-src 'self'/);
+    assert.match(cspReportOnly, /frame-ancestors 'self'/);
 
     dbReady = true;
     const h200 = await fetch(`${srv.baseUrl}/api/health`);

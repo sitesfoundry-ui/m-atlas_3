@@ -1,9 +1,9 @@
-import { MEDIA_BASE } from "./mediaBase.js";
+import { hasMediaBase, MEDIA_BASE } from "./mediaBase.js";
 
 const t = (en, mn) => ({ en, mn });
 const media = (path) => `${MEDIA_BASE}/${path}`;
 
-export const specimens = [
+export const allSpecimens = [
   {
     id: "hoopoe", volume: "birds", no: "MA-101",
     latin: "Upupa epops",
@@ -109,7 +109,7 @@ export const specimens = [
     feature: { title: t("An island with an appetite.", "Хоолны дуршилтай арал."), text: t("Eight arms, two tentacles and a thousand years of sailors’ tales.", "Найман гар, хоёр мэдрэгч. Далайчдын үлгэр.") },
   },
   {
-    id: "blue-jay", volume: "birds", no: "MA-103",
+    id: "blue-jay", volume: "birds", no: "MA-103", needsMediaBase: true,
     latin: "Cyanocitta cristata",
     name: t("Blue Jay", "Цэнхэр хэрээ"),
     family: t("Corvidae", "Corvidae"),
@@ -136,7 +136,7 @@ export const specimens = [
     credit: { title: "Blue Jay, Cyanocitta cristata (MLZ:Bird:65124)", author: "MooreLab", url: "https://sketchfab.com/3d-models/blue-jay-cyanocitta-cristata-bbe937f9a0ea441496159d8f7821d07f", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/" },
   },
   {
-    id: "screech-owl", volume: "birds", no: "MA-104",
+    id: "screech-owl", volume: "birds", no: "MA-104", needsMediaBase: true,
     latin: "Megascops asio",
     name: t("Eastern Screech Owl", "Хашгирагч шар шувуу"),
     family: t("Strigidae", "Strigidae"),
@@ -163,7 +163,7 @@ export const specimens = [
     credit: { title: "Eastern Screech Owl", author: "Innovation Studio, Carnegie Museum of Natural History", url: "https://sketchfab.com/3d-models/eastern-screech-owl-1b34de1b8208495abb37b4b629c1f8a3", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/" },
   },
   {
-    id: "hummingbird", volume: "birds", no: "MA-105",
+    id: "hummingbird", volume: "birds", no: "MA-105", needsMediaBase: true,
     latin: "Eupherusa eximia",
     name: t("Stripe-tailed Hummingbird", "Судалт сүүлт колибри"),
     family: t("Trochilidae", "Trochilidae"),
@@ -190,7 +190,7 @@ export const specimens = [
     credit: { title: "Stripe-tailed Hummingbird, Eupherusa eximia (MLZ:Bird:25869)", author: "MooreLab", url: "https://sketchfab.com/3d-models/stripe-tailed-hummingbird-eupherusa-eximia-d878d181cc3947f3a4e4fa22c6cd11f5", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/" },
   },
   {
-    id: "golden-eagle", volume: "birds", no: "MA-106",
+    id: "golden-eagle", volume: "birds", no: "MA-106", needsMediaBase: true,
     latin: "Aquila chrysaetos",
     name: t("Golden Eagle", "Алтан бүргэд"),
     family: t("Accipitridae", "Accipitridae"),
@@ -217,7 +217,7 @@ export const specimens = [
     credit: { title: "Golden Eagle (Tomek Natural Science Museum, Ciężkowice, inv. MP 407)", author: "Virtual Museums of Małopolska", url: "https://sketchfab.com/3d-models/golden-eagle-dd0552b1f93b441cbdd626a5b2abebbf", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
   },
   {
-    id: "boat-billed-heron", volume: "birds", no: "MA-107",
+    id: "boat-billed-heron", volume: "birds", no: "MA-107", needsMediaBase: true,
     latin: "Cochlearius cochlearius",
     name: t("Boat-billed Heron", "Завь хошуут сагсагана"),
     family: t("Ardeidae", "Ardeidae"),
@@ -244,7 +244,7 @@ export const specimens = [
     credit: { title: "Boat-billed Heron, Cochlearius cochlearius (MLZ:Bird:13447)", author: "MooreLab", url: "https://sketchfab.com/3d-models/boat-billed-heron-cochlearius-cochlearius-4fad4a07bacd432b88736c95475c6dbb", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/" },
   },
   {
-    id: "dragon", volume: "myths", no: "MA-203",
+    id: "dragon", volume: "myths", no: "MA-203", needsMediaBase: true,
     latin: "Draco pennatus",
     name: t("Winged Dragon", "Далавчит луу"),
     family: t("Dragons", "Луунууд"),
@@ -271,7 +271,7 @@ export const specimens = [
     credit: { title: "Winged Dragon (one of pair), 5th–4th century BCE", author: "Minneapolis Institute of Art", url: "https://sketchfab.com/3d-models/winged-dragon-one-of-pair-5th-4th-century-bce-b390b4046d6c46beb811c8c9e21014d4", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
   },
   {
-    id: "griffin", volume: "myths", no: "MA-204",
+    id: "griffin", volume: "myths", no: "MA-204", needsMediaBase: true,
     latin: "Gryps aurifer",
     name: t("Griffin", "Грифон"),
     family: t("Chimeras", "Химерууд"),
@@ -298,7 +298,7 @@ export const specimens = [
     credit: { title: "Stone Griffin, Downing College, Cambridge", author: "Thomas Flynn", url: "https://sketchfab.com/3d-models/stone-griffin-downing-college-cambridge-d94638d6c6ad4119b868567cf8e9fe2b", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/" },
   },
   {
-    id: "titan", volume: "myths", no: "MA-205",
+    id: "titan", volume: "myths", no: "MA-205", needsMediaBase: true,
     latin: "Titan primordialis",
     name: t("Titan", "Титан"),
     family: t("Giants", "Аваргууд"),
@@ -325,7 +325,7 @@ export const specimens = [
     credit: { title: "Ancient Titan Statue", author: "Kaan Tezcan", url: "https://sketchfab.com/3d-models/ancient-titan-statue-c7e1295da4574a248f717367c842430b", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/" },
   },
   {
-    id: "kappa", volume: "myths", no: "MA-206",
+    id: "kappa", volume: "myths", no: "MA-206", needsMediaBase: true,
     latin: "Kappa fluvialis",
     name: t("Kappa", "Каппа"),
     family: t("Tricksters", "Мэхлэгчид"),
@@ -352,3 +352,7 @@ export const specimens = [
     credit: { title: "Netsuke: Kappa and Toad", author: "Minneapolis Institute of Art", url: "https://sketchfab.com/3d-models/netsuke-kappa-and-toad-745efca54e0244d48d2719516f8a6c7f", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
   },
 ];
+
+export const specimens = allSpecimens.filter(
+  (spec) => !spec.needsMediaBase || hasMediaBase
+);

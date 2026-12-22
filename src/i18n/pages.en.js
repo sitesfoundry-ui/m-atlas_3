@@ -121,6 +121,8 @@ export default {
     intro: "A question, a correction, a creature we should draw next: all of it is welcome. We reply within five working days.",
     direct: "Direct",
     emailLabel: "E-mail",
+    phoneLabel: "Phone",
+    addressLabel: "Address",
     socialLabel: "Social",
     replyLabel: "Reply time",
     replyValue: "5 working days",

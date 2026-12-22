@@ -25,6 +25,7 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // Drops any editor scratch files from the build output.
           const distAistudio = path.join(distDir, 'assets', 'aistudio');
           if (fs.existsSync(distAistudio)) {
             fs.rmSync(distAistudio, {recursive: true, force: true});
@@ -38,10 +39,8 @@ export default defineConfig(() => {
       },
     },
     server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
+      // Hot reload can be switched off with DISABLE_HMR=true, for hosts that embed the preview.
       hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };

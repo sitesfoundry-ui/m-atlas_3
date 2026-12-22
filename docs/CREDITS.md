@@ -13,3 +13,5 @@ All attributed 3D specimens below are simplified and compressed for real-time we
 | `griffin` | Stone Griffin, Downing College, Cambridge | Thomas Flynn | https://sketchfab.com/3d-models/stone-griffin-downing-college-cambridge-d94638d6c6ad4119b868567cf8e9fe2b | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | Decimated mesh, compressed GLB, resized textures | 2026-11-21 |
 | `titan` | Ancient Titan Statue | Kaan Tezcan | https://sketchfab.com/3d-models/ancient-titan-statue-c7e1295da4574a248f717367c842430b | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | Decimated mesh, compressed GLB, resized textures | 2026-11-21 |
 | `kappa` | Netsuke: Kappa and Toad | Minneapolis Institute of Art | https://sketchfab.com/3d-models/netsuke-kappa-and-toad-745efca54e0244d48d2719516f8a6c7f | CC0 | https://creativecommons.org/publicdomain/zero/1.0/ | Decimated mesh, compressed GLB, resized textures | 2026-11-21 |
+
+Note for `griffin`: The author tags this model NoAI on Sketchfab: do not upload the model file to AI tools.

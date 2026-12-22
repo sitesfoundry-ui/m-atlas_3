@@ -161,11 +161,23 @@ export function ContactPage({ onOpenMenu, menuButtonRef }) {
       <div className="contact-grid">
         <aside className="page-rise" style={{ "--step": 1 }} aria-label={contact.direct}>
           <dl className="contact-dl">
+            {brand.email && (
+              <div>
+                <dt>{contact.emailLabel}</dt>
+                <dd>
+                  <a href={`mailto:${brand.email}`}>{brand.email}</a>
+                </dd>
+              </div>
+            )}
             <div>
-              <dt>{contact.emailLabel}</dt>
+              <dt>{contact.phoneLabel}</dt>
               <dd>
-                <a href={`mailto:${brand.email}`}>{brand.email}</a>
+                <a href={brand.phoneHref}>{brand.phone}</a>
               </dd>
+            </div>
+            <div>
+              <dt>{contact.addressLabel}</dt>
+              <dd>{t(brand.address)}</dd>
             </div>
             {(hasUrl(brand.social.facebook) || hasUrl(brand.social.instagram)) && (
               <div>

@@ -121,6 +121,8 @@ export default {
     intro: "Асуулт, засвар, дараа нь зурах ёстой амьтны санал: бүгд таатай. Бид таван ажлын өдрийн дотор хариулна.",
     direct: "Шууд",
     emailLabel: "И-мэйл",
+    phoneLabel: "Утас",
+    addressLabel: "Хаяг",
     socialLabel: "Нийгмийн сүлжээ",
     replyLabel: "Хариу өгөх хугацаа",
     replyValue: "5 ажлын өдөр",

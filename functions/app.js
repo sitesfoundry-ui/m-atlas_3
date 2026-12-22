@@ -25,10 +25,53 @@ export function createApp({
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
 
+  let mediaOrigin = "";
+  const rawMediaBase = process.env.VITE_MEDIA_BASE || "";
+  if (rawMediaBase.startsWith("https://") && !rawMediaBase.includes("{{")) {
+    try {
+      mediaOrigin = new URL(rawMediaBase).origin;
+    } catch {
+      mediaOrigin = "";
+    }
+  }
+
   app.use(
     helmet({
-      contentSecurityPolicy: false,
-      frameguard: false,
+      contentSecurityPolicy: {
+        reportOnly: true,
+        directives: {
+          defaultSrc: ["'self'"],
+          scriptSrc: ["'self'", "'wasm-unsafe-eval'"],
+          styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+          fontSrc: ["'self'", "https://fonts.gstatic.com"],
+          imgSrc: [
+            "'self'",
+            "data:",
+            "blob:",
+            "https://images.higgs.ai",
+            "https://d8j0ntlcm91z4.cloudfront.net",
+            "https://d2ol7oe51mr4n9.cloudfront.net",
+          ],
+          mediaSrc: [
+            "'self'",
+            "blob:",
+            "https://d8j0ntlcm91z4.cloudfront.net",
+            "https://d2ol7oe51mr4n9.cloudfront.net",
+          ],
+          connectSrc: [
+            "'self'",
+            "blob:",
+            "https://d8j0ntlcm91z4.cloudfront.net",
+            "https://d2ol7oe51mr4n9.cloudfront.net",
+            ...(mediaOrigin ? [mediaOrigin] : []),
+          ],
+          workerSrc: ["'self'", "blob:"],
+          frameAncestors: ["'self'"],
+          objectSrc: ["'none'"],
+          baseUri: ["'self'"],
+        },
+      },
+      frameguard: { action: "sameorigin" },
       crossOriginEmbedderPolicy: false,
       crossOriginResourcePolicy: false,
     })

@@ -4,3 +4,8 @@ export const MEDIA_BASE =
   import.meta.env?.VITE_MEDIA_BASE ||
   (typeof process !== "undefined" ? process.env?.VITE_MEDIA_BASE : undefined) ||
   "{{MEDIA_BASE}}";
+
+export const hasMediaBase =
+  typeof MEDIA_BASE === "string" &&
+  MEDIA_BASE.startsWith("https://") &&
+  !MEDIA_BASE.includes("{{");

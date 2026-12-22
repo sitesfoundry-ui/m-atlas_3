@@ -4,8 +4,8 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { categories } from "../src/content/categories.js";
-import { specimens } from "../src/content/specimens.js";
+import { allCategories as categories } from "../src/content/categories.js";
+import { allSpecimens as specimens } from "../src/content/specimens.js";
 import { volumes } from "../src/content/volumes.js";
 import enStrings from "../src/i18n/en.js";
 import mnStrings from "../src/i18n/mn.js";

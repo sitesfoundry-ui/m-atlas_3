@@ -28,9 +28,15 @@ export function AtlasPage({ volume, onOpenMenu, menuButtonRef }) {
 
   const initialSpecimenId = useMemo(() => {
     const q = searchParams.get("specimen");
-    if (q && volConfig.specimens.includes(q)) return q;
-    return volConfig.defaultSpecimen;
-  }, [searchParams, volConfig]);
+    if (q) {
+      if (volSpecimens.some((s) => s.id === q)) return q;
+      return volSpecimens[0]?.id || volConfig.defaultSpecimen;
+    }
+    if (volSpecimens.some((s) => s.id === volConfig.defaultSpecimen)) {
+      return volConfig.defaultSpecimen;
+    }
+    return volSpecimens[0]?.id || volConfig.defaultSpecimen;
+  }, [searchParams, volConfig, volSpecimens]);
 
   const initialIndex = Math.max(
     0,
@@ -106,10 +112,14 @@ export function AtlasPage({ volume, onOpenMenu, menuButtonRef }) {
   // Respond to ?specimen= query changes while on same volume
   useEffect(() => {
     const q = searchParams.get("specimen");
-    if (q && volConfig.specimens.includes(q) && q !== activeIdRef.current) {
-      viewerRef.current?.select(q);
+    if (!q) return;
+    const targetId = volSpecimens.some((s) => s.id === q)
+      ? q
+      : volSpecimens[0]?.id;
+    if (targetId && targetId !== activeIdRef.current) {
+      viewerRef.current?.select(targetId);
     }
-  }, [searchParams, volConfig]);
+  }, [searchParams, volSpecimens]);
 
   useEffect(() => {
     viewerRef.current?.setLocale(locale, strings);
